@@ -89,7 +89,9 @@ get '/:name' do
 	site_image.add_child Nokogiri::XML::Node.new('link', doc).tap { it.content = "https://deviantart.com/#{name}" }
 	site_image.add_child Nokogiri::XML::Node.new('width', doc).tap { it.content = '50' }
 	site_image.add_child Nokogiri::XML::Node.new('height', doc).tap { it.content = '50' }
+	icon.add_next_sibling Nokogiri::XML::Node.new('generator', doc).tap { it.content = 'deviantartrss' }
 	icon.add_next_sibling site_image
+	icon.add_next_sibling Nokogiri::XML::Node.new('icon', doc).tap { it.content = icon_url }
 
 	at['//channel/link'].content = "https://deviantart.com/#{name}"
 	doc.xpath('//channel/atom:link', namespaces).remove
